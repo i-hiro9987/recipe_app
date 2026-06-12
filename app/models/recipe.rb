@@ -24,6 +24,8 @@ class Recipe < ApplicationRecord
   validate :cooking_time_reasonable
 
   belongs_to :category
+  has_many :recipe_ingredients, dependent: :destroy
+  has_many :ingredients, through: :recipe_ingredients
 
   private 
 
