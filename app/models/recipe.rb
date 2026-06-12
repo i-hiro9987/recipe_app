@@ -12,6 +12,11 @@ class Recipe < ApplicationRecord
     published: 1,
   }
 
+  scope :published_recipes, -> { where(status: :published) }
+  scope :easy_recipes, -> {where(difficulty: :easy)}
+  scope :recent, -> { order(created_at: :desc) }
+  scope :by_cooking_time, -> (max_time) {where("cooking_time <= ?", max_time)}
+
   validates :title, presence: true, length: { maximum: 100 }
   validates :cooking_time, numericality: { greater_than: 0 }, allow_nil: true
   validates :difficulty, presence: true
