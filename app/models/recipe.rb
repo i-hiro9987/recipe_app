@@ -1,4 +1,6 @@
 class Recipe < ApplicationRecord
+  before_save :normalize_title
+
   enum difficulty: {
     easy: 0,
     medium: 1,
@@ -24,5 +26,9 @@ class Recipe < ApplicationRecord
     if cooking_time.present? && cooking_time > 600
       errors.add(:cooking_time, "は600分以内にしてください")
     end
+  end
+
+  def normalize_title
+    self.title = title.strip if title.present?
   end
 end
