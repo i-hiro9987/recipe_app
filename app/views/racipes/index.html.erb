@@ -1,2 +1,30 @@
-<h1>Racipes#index</h1>
-<p>Find me in app/views/racipes/index.html.erb</p>
+<h2>レシピ一覧</h2>
+
+<%= link_to '新規レシピ作成', new_recipe_path %>
+
+<table>
+    <thead>
+        <tr>
+            <th>タイトル</th>
+            <th>カテゴリー</th>
+            <th>難易度</th>
+            <th>調理時間</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% @recipes.each do |recipe| %>
+            <tr>
+                <td><%= link_to recipe.title, recipe %></td>
+                <td><%= recipe.category.name %></td>
+                <td><%= recipe.difficulty %></td>
+                <td><%= recipe.cooking_time %>分</td>
+                <td>
+                    <%= link_to, '詳細', recipe %>
+                    <%= link_to, '編集', edit_recipe_path(recipe) %>
+                    <%= link_to, '削除', recipe, method: :delete, data: {confirm: '本当に削除しますか？'} %>
+                </td>
+            </tr>
+        <% end %>
+    </tbody>
+</table>

@@ -1,0 +1,46 @@
+<%= form_with(model: recipe, local: true) do |form| %>
+  <% if recipe.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(recipe.errors.count, "error") %> でレシピを保存できませんでした:</h2>
+      <ul>
+        <% recipe.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
+
+  <div class="field">
+    <%= form.label :category_id %>
+    <%= form.collection_select :category_id, Category.all, :id, :name, { prompt: 'カテゴリーを選択' } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :cooking_time %>
+    <%= form.number_field :cooking_time %>
+  </div>
+
+  <div class="field">
+    <%= form.label :difficulty %>
+    <%= form.select :difficulty, Recipe.difficulties.keys.map { |k| [k, k] } %>
+  </div>
+
+  <div class="field">
+    <%= form.label :status %>
+    <%= form.select :status, Recipe.statuses.keys.map { |k| [k, k] } %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

@@ -1,2 +1,6 @@
-<h1>Racipes#edit</h1>
-<p>Find me in app/views/racipes/edit.html.erb</p>
+<h2>レシピ編集</h2>
+
+<%= render 'form', recipe: @recipe %>
+
+<%= link_to '詳細', @recipe %> |
+<%= link_to '一覧に戻る', recipes_path %>

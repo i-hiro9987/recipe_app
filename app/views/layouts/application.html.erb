@@ -10,6 +10,20 @@
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <h1><%= link_to 'レシピ管理アプリ', root_path %></h1>
+    <nav>
+      <%= link_to 'レシピ一覧', recipes_path %>
+      <%= link_to 'カテゴリー', categories_path %>
+    </nav>
+    </header>
+
+    <% if notice.present? %>
+      <p class="notice"><%= notice %></p>
+    <% end %>
+
+    <main>
+      <%= yield %>
+    </main>
   </body>
 </html>

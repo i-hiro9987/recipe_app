@@ -1,2 +1,29 @@
-<h1>Racipes#show</h1>
-<p>Find me in app/views/racipes/show.html.erb</p>
+<h2><%= @recipe.title %></h2>
+
+<p>
+  <strong>カテゴリー:</strong>
+  <%= @recipe.category.name %>
+</p>
+
+<p>
+  <strong>説明:</strong>
+  <%= @recipe.description %>
+</p>
+
+<p>
+  <strong>調理時間:</strong>
+  <%= @recipe.cooking_time %>分
+</p>
+
+<p>
+  <strong>難易度:</strong>
+  <%= difficulty_badge(@recipe.difficulty) %>
+</p>
+
+<p>
+  <strong>ステータス:</strong>
+  <%= @recipe.status %>
+</p>
+
+<%= link_to '編集', edit_recipe_path(@recipe) %> |
+<%= link_to '一覧に戻る', recipes_path %>
