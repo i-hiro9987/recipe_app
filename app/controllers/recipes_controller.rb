@@ -1,4 +1,4 @@
-class RacipesController < ApplicationController
+class RecipesController < ApplicationController
   before_action :set_recipe, only: [:show, :edit, :update, :destroy]
 
   def index
@@ -30,6 +30,7 @@ class RacipesController < ApplicationController
       redirect_to @recipe, notice: 'レシピを更新しました'
     else
       render :edit
+    end
   end
 
   def destroy
@@ -44,6 +45,6 @@ class RacipesController < ApplicationController
   end
 
   def recipe_params
-    prams.require(:recipe).permit(:title, :description, :cooking_time, :difficulty, :status, :category_id)
+    params.require(:recipe).permit(:title, :description, :cooking_time, :difficulty, :status, :category_id)
   end
 end

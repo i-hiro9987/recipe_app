@@ -20,9 +20,9 @@
                 <td><%= recipe.difficulty %></td>
                 <td><%= recipe.cooking_time %>分</td>
                 <td>
-                    <%= link_to, '詳細', recipe %>
-                    <%= link_to, '編集', edit_recipe_path(recipe) %>
-                    <%= link_to, '削除', recipe, method: :delete, data: {confirm: '本当に削除しますか？'} %>
+                    <%= link_to '詳細', recipe %>
+                    <%= link_to '編集', edit_recipe_path(recipe) %>
+                    <%= link_to '削除', recipe, method: :delete, data: {confirm: '本当に削除しますか？'} %>
                 </td>
             </tr>
         <% end %>
