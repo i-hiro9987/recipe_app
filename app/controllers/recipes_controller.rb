@@ -2,6 +2,8 @@ class RecipesController < ApplicationController
   before_action :set_recipe, only: [:show, :edit, :update, :destroy]
 
   def index
+    api_key = Rails.application.credentials.recipe_api[:api_key]
+    Rails.logger.info "API Key loaded: #{api_key}"
     @recipes = Recipe.includes(:category).published_recipes.recent
   end
 
